@@ -1,0 +1,1441 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>N Salon - Electronic City, Bengaluru</title>
+    <meta name="description" content="N Salon - Premium unisex salon in Electronic City, Bengaluru for haircuts, colour, keratin, facials and grooming with easy WhatsApp appointment booking.">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            color: #2b2b2b;
+            line-height: 1.6;
+            background: #f9f5ee; /* warm cream base */
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 1.5rem;
+        }
+
+        :root {
+            --primary: #c7923b;        /* gold-ish accent */
+            --primary-soft: #e5b86f;
+            --dark: #1f1a17;
+            --cream: #f5eee2;
+            --card: #ffffff;
+            --border-soft: #ebdfcf;
+        }
+
+        /* Navigation Bar */
+        nav {
+            background: rgba(255,255,255,0.96);
+            backdrop-filter: blur(10px);
+            padding: 0.75rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+            border-bottom: 1px solid rgba(0,0,0,0.03);
+        }
+
+        nav .nav-inner {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        nav .logo {
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: #1f1a17;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+        }
+
+        nav .logo-icon {
+            width: 34px;
+            height: 34px;
+            border-radius: 10px;
+            background: linear-gradient(135deg, #1f1a17 0%, #6a5a46 45%, #f5eee2 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #f5eee2;
+            box-shadow: 0 0 10px rgba(0,0,0,0.25);
+            font-size: 1.1rem;
+        }
+
+        .logo-sub {
+            display: block;
+            font-size: 0.7rem;
+            color: #8c7a63;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        .nav-links {
+            list-style: none;
+            display: flex;
+            gap: 1.8rem;
+        }
+
+        .nav-links a {
+            color: #3c3227;
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 0.9rem;
+            letter-spacing: 0.6px;
+            position: relative;
+            text-transform: uppercase;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            left: 0;
+            bottom: -4px;
+            width: 0;
+            height: 2px;
+            background: linear-gradient(90deg, var(--primary), var(--primary-soft));
+            transition: width 0.25s;
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        /* Mobile nav */
+        .menu-toggle {
+            display: none;
+            flex-direction: column;
+            gap: 4px;
+            cursor: pointer;
+        }
+
+        .menu-toggle span {
+            width: 22px;
+            height: 2px;
+            background: #1f1a17;
+            border-radius: 4px;
+            transition: transform 0.25s ease, opacity 0.25s ease, background 0.25s ease;
+        }
+
+        @media (max-width: 768px) {
+            nav {
+                padding: 0.6rem 0;
+            }
+
+            .nav-inner {
+                position: relative;
+                z-index: 1001;
+            }
+
+            .nav-links {
+                position: fixed;
+                top: 0;
+                left: 0;
+                width: 100vw;
+                height: 100vh;
+                background: #000000; /* TRUE full-screen black overlay */
+                flex-direction: column;
+                justify-content: center;
+                align-items: flex-start;
+                padding: 5rem 2rem 2rem;
+                transform: translateY(-100%);
+                opacity: 0;
+                pointer-events: none;
+                transition: transform 0.35s ease, opacity 0.35s ease;
+                gap: 0;
+                z-index: 1000;
+            }
+
+            .nav-links.open {
+                transform: translateY(0);
+                opacity: 1;
+                pointer-events: auto;
+            }
+
+            .nav-links li {
+                width: 100%;
+            }
+
+            .nav-links a {
+                display: flex;
+                align-items: baseline;
+                width: 100%;
+                padding: 0.7rem 0;
+                font-size: 1.1rem;
+                line-height: 1.3;
+                color: #ffffff;
+                letter-spacing: 1.5px;
+            }
+
+            .nav-links a::after {
+                display: none;
+            }
+
+            .menu-toggle {
+                display: flex;
+                position: relative;
+                z-index: 1002;
+            }
+
+            .menu-toggle.open span:nth-child(1) {
+                transform: translateY(6px) rotate(45deg);
+            }
+
+            .menu-toggle.open span:nth-child(2) {
+                opacity: 0;
+            }
+
+            .menu-toggle.open span:nth-child(3) {
+                transform: translateY(-6px) rotate(-45deg);
+            }
+        }
+
+        /* Hero Section */
+        .hero {
+            background: radial-gradient(circle at top left, #fff9f0 0%, #f9f5ee 40%, #ffffff 75%, #f3e4cf 100%);
+            position: relative;
+            overflow: hidden;
+            padding: 4.5rem 0 4rem;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            inset: -30%;
+            background:
+                radial-gradient(circle at 10% 20%, rgba(199,146,59,0.12) 0, transparent 55%),
+                radial-gradient(circle at 80% 0, rgba(217,186,122,0.25) 0, transparent 60%),
+                radial-gradient(circle at 90% 80%, rgba(115,93,61,0.18) 0, transparent 55%);
+            opacity: 1;
+        }
+
+        .hero .container {
+            position: relative;
+            z-index: 2;
+            display: grid;
+            grid-template-columns: minmax(0,1.2fr) minmax(0,1fr);
+            gap: 2.6rem;
+            align-items: center;
+        }
+
+        .hero-content h1 {
+            font-size: 2.8rem;
+            margin-bottom: 0.7rem;
+            color: #211a14;
+        }
+
+        .hero-content h1 span {
+            color: var(--primary);
+        }
+
+        .hero-tagline {
+            font-size: 1rem;
+            color: #6d5b45;
+            max-width: 480px;
+            margin-bottom: 1.3rem;
+        }
+
+        .hero-badges {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.75rem;
+            margin-bottom: 1.6rem;
+        }
+
+        .hero-pill {
+            padding: 0.4rem 0.9rem;
+            border-radius: 999px;
+            background: rgba(199,146,59,0.06);
+            border: 1px solid rgba(199,146,59,0.35);
+            font-size: 0.8rem;
+            color: #715a35;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.4rem;
+        }
+
+        .hero-pill i {
+            color: var(--primary);
+        }
+
+        .hero-cta {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            align-items: center;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #1f1a17 0%, #5c4b38 45%, #b49160 100%);
+            color: white;
+            padding: 0.85rem 1.8rem;
+            border-radius: 999px;
+            border: none;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            box-shadow: 0 10px 28px rgba(0,0,0,0.55);
+            transition: transform 0.2s, box-shadow 0.2s;
+            font-size: 0.95rem;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 14px 34px rgba(0,0,0,0.7);
+        }
+
+        .btn-outline {
+            background: transparent;
+            border-radius: 999px;
+            border: 1px solid rgba(44,31,23,0.4);
+            padding: 0.75rem 1.5rem;
+            color: #3b3126;
+            font-size: 0.9rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.45rem;
+            cursor: pointer;
+        }
+
+        .hero-meta {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1.6rem;
+            margin-top: 1.4rem;
+            font-size: 0.86rem;
+            color: #7a6750;
+        }
+
+        .hero-meta i {
+            color: var(--primary);
+            margin-right: 0.3rem;
+        }
+
+        .hero-card {
+            background: #ffffff;
+            color: #3c3227;
+            border-radius: 18px;
+            padding: 1.8rem 1.6rem;
+            box-shadow: 0 18px 42px rgba(0,0,0,0.08);
+            border: 1px solid #e5dac8;
+        }
+
+        .hero-card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1rem;
+        }
+
+        .hero-card-header h3 {
+            font-size: 1rem;
+            color: #2b2219;
+        }
+
+        .hero-badge {
+            background: rgba(199,146,59,0.1);
+            border-radius: 999px;
+            padding: 0.25rem 0.75rem;
+            font-size: 0.75rem;
+            color: #8b6a2f;
+        }
+
+        .hero-card-text {
+            font-size: 0.9rem;
+            margin-bottom: 1.2rem;
+            color: #6d5b45;
+        }
+
+        .hero-stats {
+            display: flex;
+            justify-content: space-between;
+            gap: 0.7rem;
+            margin-bottom: 1rem;
+        }
+
+        .hero-stat strong {
+            display: block;
+            font-size: 1.1rem;
+            color: #3c3227;
+        }
+
+        .hero-stat span {
+            font-size: 0.78rem;
+            color: #8a7760;
+        }
+
+        .hero-timing {
+            font-size: 0.84rem;
+            color: #6f5e48;
+            display: flex;
+            align-items: center;
+            gap: 0.4rem;
+        }
+
+        .hero-timing i {
+            color: #3aa76d;
+        }
+
+        .hero-image {
+            margin-top: 1.2rem;
+            border-radius: 16px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .hero-image img {
+            width: 100%;
+            display: block;
+            height: 220px;
+            object-fit: cover;
+        }
+
+        .hero-image-tag {
+            position: absolute;
+            bottom: 0.6rem;
+            left: 0.7rem;
+            background: rgba(0,0,0,0.6);
+            color: #fff;
+            padding: 0.25rem 0.7rem;
+            border-radius: 999px;
+            font-size: 0.75rem;
+        }
+
+        @media (max-width: 900px) {
+            .hero .container {
+                grid-template-columns: 1fr;
+            }
+
+            .hero-card {
+                margin-top: 1.5rem;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .hero {
+                padding: 3.8rem 0 3.2rem;
+            }
+
+            .hero-content h1 {
+                font-size: 2.2rem;
+            }
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2rem;
+            color: #2b2219;
+            margin-bottom: 0.4rem;
+        }
+
+        .section-title span {
+            color: var(--primary);
+        }
+
+        .section-subtitle {
+            text-align: center;
+            font-size: 0.95rem;
+            color: #7d6a52;
+            margin-bottom: 2.3rem;
+        }
+
+        /* About Section */
+        .about {
+            padding: 3.5rem 0;
+            background: #fffdf8;
+        }
+
+        .about-grid {
+            display: grid;
+            grid-template-columns: minmax(0,1.2fr) minmax(0,1fr);
+            gap: 2.4rem;
+            align-items: center;
+        }
+
+        .about-content h2 {
+            font-size: 1.7rem;
+            margin-bottom: 0.7rem;
+            color: #2b2219;
+        }
+
+        .about-content p {
+            font-size: 0.95rem;
+            color: #6a5844;
+            margin-bottom: 0.7rem;
+        }
+
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit,minmax(200px,1fr));
+            gap: 1.3rem;
+            margin-top: 1.2rem;
+        }
+
+        .info-box {
+            background: var(--card);
+            border-radius: 12px;
+            padding: 1.1rem 1rem;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.04);
+            border: 1px solid var(--border-soft);
+        }
+
+        .info-box h3 {
+            font-size: 0.95rem;
+            color: #4d3b27;
+            margin-bottom: 0.3rem;
+        }
+
+        .info-box p {
+            font-size: 0.88rem;
+            color: #7a6650;
+        }
+
+        .about-image {
+            position: relative;
+        }
+
+        .about-image-main {
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 12px 32px rgba(0,0,0,0.18);
+        }
+
+        .about-image-main img {
+            width: 100%;
+            display: block;
+            height: 280px;
+            object-fit: cover;
+        }
+
+        .about-floating {
+            position: absolute;
+            bottom: -16px;
+            right: 8px;
+            background: #1f1a17;
+            color: #f9f1e4;
+            padding: 0.7rem 0.9rem;
+            border-radius: 12px;
+            font-size: 0.78rem;
+            box-shadow: 0 10px 26px rgba(0,0,0,0.5);
+        }
+
+        .about-floating strong {
+            display: block;
+            font-size: 0.95rem;
+            color: #f0cb80;
+        }
+
+        @media (max-width: 900px) {
+            .about-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .about-image {
+                order: -1;
+            }
+
+            .about-floating {
+                bottom: 10px;
+                right: 10px;
+            }
+        }
+
+        /* Services Section */
+        .services {
+            padding: 3.5rem 0;
+            background: #f9f5ee;
+        }
+
+        .services-grid {
+            margin-top: 2.2rem;
+            display: grid;
+            grid-template-columns: repeat(auto-fit,minmax(230px,1fr));
+            gap: 1.7rem;
+        }
+
+        .service-card {
+            background: #ffffff;
+            border-radius: 14px;
+            padding: 1.4rem 1.3rem;
+            box-shadow: 0 10px 26px rgba(0,0,0,0.06);
+            border: 1px solid var(--border-soft);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .service-card::before {
+            content: '';
+            position: absolute;
+            top: -30%;
+            right: -30%;
+            width: 130px;
+            height: 130px;
+            background: radial-gradient(circle, rgba(199,146,59,0.16) 0, transparent 60%);
+        }
+
+        .service-icon {
+            width: 42px;
+            height: 42px;
+            border-radius: 50%;
+            background: rgba(199,146,59,0.08);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #8b6b32;
+            margin-bottom: 0.8rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .service-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            margin-bottom: 0.4rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .service-header h3 {
+            font-size: 0.98rem;
+            color: #2b2219;
+        }
+
+        .service-price {
+            font-size: 0.85rem;
+            color: #8b6b32;
+        }
+
+        .service-card p {
+            font-size: 0.9rem;
+            color: #726047;
+            margin-bottom: 0.5rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .service-tags {
+            font-size: 0.75rem;
+            color: #9c8567;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Gallery Section */
+        .gallery {
+            padding: 3.5rem 0;
+            background: #fffdf8;
+        }
+
+        .gallery-grid {
+            margin-top: 2.2rem;
+            display: grid;
+            grid-template-columns: repeat(auto-fit,minmax(230px,1fr));
+            gap: 1.6rem;
+        }
+
+        .gallery-item {
+            position: relative;
+            height: 230px;
+            border-radius: 14px;
+            overflow: hidden;
+            box-shadow: 0 8px 22px rgba(0,0,0,0.12);
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.35s;
+        }
+
+        .gallery-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(145deg, rgba(0,0,0,0.06), rgba(31,26,21,0.88));
+            display: flex;
+            align-items: flex-end;
+            justify-content: flex-start;
+            padding: 0.9rem;
+            color: #fff;
+            font-size: 0.86rem;
+            font-weight: 500;
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+
+        .gallery-item:hover img {
+            transform: scale(1.07);
+        }
+
+        .gallery-item:hover .gallery-overlay {
+            opacity: 1;
+        }
+
+        /* Reviews Section */
+        .reviews {
+            padding: 3.5rem 0;
+            background: #1f1a17;
+            color: #f5eee2;
+        }
+
+        .reviews .section-title {
+            color: #fff;
+        }
+
+        .reviews .section-subtitle {
+            color: #d4c7b4;
+        }
+
+        .reviews-inner {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .rating-box {
+            text-align: center;
+            background: radial-gradient(circle at top, #f0cb80 0%, #c7923b 45%, #8b6b32 100%);
+            color: #2b2219;
+            padding: 2.3rem 1.6rem;
+            border-radius: 18px;
+            margin-bottom: 2.4rem;
+            box-shadow: 0 18px 40px rgba(0,0,0,0.35);
+        }
+
+        .rating-box .stars {
+            font-size: 1.7rem;
+            margin: 0.2rem 0 0.6rem;
+            color: #5b461f;
+        }
+
+        .rating-number {
+            font-size: 2.4rem;
+            font-weight: 700;
+        }
+
+        .rating-sub {
+            font-size: 0.9rem;
+            margin-top: 0.3rem;
+        }
+
+        .review-cards {
+            display: grid;
+            gap: 1.4rem;
+        }
+
+        .review-card {
+            background: rgba(10,7,4,0.96);
+            padding: 1.3rem 1.3rem;
+            border-radius: 14px;
+            box-shadow: 0 10px 26px rgba(0,0,0,0.5);
+            border-left: 3px solid #c7923b;
+        }
+
+        .review-stars {
+            color: #fdd835;
+            margin-bottom: 0.3rem;
+            font-size: 0.8rem;
+        }
+
+        .review-name {
+            font-size: 0.9rem;
+            font-weight: 600;
+            margin-bottom: 0.2rem;
+        }
+
+        .review-text {
+            font-size: 0.88rem;
+            color: #ede1cf;
+        }
+
+        /* Contact Section */
+        .contact {
+            padding: 3.5rem 0 3.2rem;
+            background: #f2ebdf;
+            color: #3c3227;
+        }
+
+        .contact .section-title {
+            color: #2b2219;
+        }
+
+        .contact .section-subtitle {
+            color: #7a6750;
+        }
+
+        .contact-grid {
+            display: grid;
+            grid-template-columns: minmax(0,1.05fr) minmax(0,1fr);
+            gap: 2.5rem;
+            align-items: flex-start;
+        }
+
+        .contact-info {
+            display: flex;
+            flex-direction: column;
+            gap: 1.7rem;
+        }
+
+        .contact-item {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .contact-item .icon {
+            font-size: 1.3rem;
+            color: #8b6b32;
+            margin-top: 0.2rem;
+        }
+
+        .contact-item h3 {
+            font-size: 0.98rem;
+            margin-bottom: 0.35rem;
+        }
+
+        .contact-item p {
+            font-size: 0.9rem;
+            color: #6a5844;
+        }
+
+        .contact-item a {
+            color: #8b6b32;
+            text-decoration: none;
+        }
+
+        .contact-item a:hover {
+            color: #1f1a17;
+        }
+
+        .map-wrapper {
+            margin-top: 0.6rem;
+            border-radius: 12px;
+            overflow: hidden;
+            border: 1px solid #d9c8ad;
+            height: 230px;
+        }
+
+        .map-wrapper iframe {
+            width: 100%;
+            height: 100%;
+            border: 0;
+        }
+
+        .appointment-form {
+            background: #f8f1e5;
+            padding: 1.8rem 1.6rem;
+            border-radius: 16px;
+            border: 1px solid #e2d2bb;
+        }
+
+        .appointment-form h3 {
+            margin-bottom: 1rem;
+            font-size: 1.02rem;
+            color: #2b2219;
+        }
+
+        .form-group {
+            margin-bottom: 0.9rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.3rem;
+            font-size: 0.84rem;
+            color: #7a6650;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 0.7rem;
+            border-radius: 6px;
+            border: 1px solid #d7c3a8;
+            background: #fffdf8;
+            color: #2b2219;
+            font-size: 0.9rem;
+            font-family: inherit;
+        }
+
+        .form-group input::placeholder,
+        .form-group textarea::placeholder {
+            color: #b39a7f;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: #c7923b;
+            background: #ffffff;
+        }
+
+        .whatsapp-btn {
+            width: 100%;
+            padding: 0.9rem;
+            background: linear-gradient(135deg, #25D366 0%, #128C7E 100%);
+            color: white;
+            border: none;
+            border-radius: 6px;
+            font-size: 0.95rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform 0.2s, box-shadow 0.2s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            margin-top: 0.3rem;
+        }
+
+        .whatsapp-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.35);
+        }
+
+        .note {
+            font-size: 0.78rem;
+            color: #8a7760;
+            margin-top: 0.45rem;
+        }
+
+        @media (max-width: 900px) {
+            .contact-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        footer {
+            background: #1a1511;
+            color: #d4c7b4;
+            text-align: center;
+            padding: 1.5rem 1rem;
+            font-size: 0.8rem;
+            border-top: 1px solid #2c231c;
+        }
+
+        footer a {
+            color: #c7923b;
+            text-decoration: none;
+        }
+
+        footer a:hover {
+            color: #f5eee2;
+        }
+
+        .fade-up {
+            opacity: 0;
+            transform: translateY(12px);
+            transition: opacity 0.6s ease, transform 0.6s ease;
+        }
+
+        .fade-up.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav>
+        <div class="container nav-inner">
+            <a href="#home" class="logo">
+                <div class="logo-icon">
+                    <i class="fas fa-scissors"></i>
+                </div>
+                <div>
+                    N Salon
+                    <span class="logo-sub">Electronic City</span>
+                </div>
+            </a>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#services">Services</a></li>
+                <li><a href="#gallery">Gallery</a></li>
+                <li><a href="#reviews">Reviews</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+            <div class="menu-toggle" id="menuToggle" aria-label="Toggle menu">
+                <span></span><span></span><span></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero -->
+    <section class="hero" id="home">
+        <div class="container">
+            <div class="hero-content fade-up">
+                <h1>N Salon <span>Electronic City</span></h1>
+                <p class="hero-tagline">
+                    Modern unisex salon in Electronic City offering haircuts, colour, keratin, styling and grooming services in a clean, premium white & cream space.
+                </p>
+
+                <div class="hero-badges">
+                    <div class="hero-pill">
+                        <i class="fas fa-star"></i> Stylish unisex salon ambience
+                    </div>
+                    <div class="hero-pill">
+                        <i class="fas fa-tooth"></i> (Use for style) Advanced hair & beauty services
+                    </div>
+                    <div class="hero-pill">
+                        <i class="fas fa-user-tie"></i> Experienced stylists & staff
+                    </div>
+                </div>
+
+                <div class="hero-cta">
+                    <button class="btn-primary" onclick="scrollToAppointment()">
+                        <i class="fab fa-whatsapp"></i> Book on WhatsApp
+                    </button>
+                    <a href="tel:+919513169816" class="btn-outline">
+                        <i class="fas fa-phone"></i> Call N Salon
+                    </a>
+                </div>
+
+                <div class="hero-meta">
+                    <div><i class="fas fa-location-dot"></i>Electronic City, Bengaluru</div>
+                    <div><i class="fas fa-clock"></i>Open 10:00 AM – 9:00 PM</div>
+                    <div><i class="fas fa-calendar-check"></i>Walk‑in & appointment</div>
+                </div>
+            </div>
+
+            <aside class="hero-card fade-up">
+                <div class="hero-card-header">
+                    <h3>Today at N Salon</h3>
+                    <span class="hero-badge">Unisex • Premium</span>
+                </div>
+                <p class="hero-card-text">
+                    Whether it’s a regular haircut, a smoothening session or a complete style change, our team is ready to help you walk out with a fresh, polished look.
+                </p>
+
+                <div class="hero-stats">
+                    <div class="hero-stat">
+                        <strong>Hair</strong>
+                        <span>Cuts, colour & keratin</span>
+                    </div>
+                    <div class="hero-stat">
+                        <strong>Skin</strong>
+                        <span>Facials & cleanups</span>
+                    </div>
+                    <div class="hero-stat">
+                        <strong>Grooming</strong>
+                        <span>Beard, waxing & more</span>
+                    </div>
+                </div>
+
+                <div class="hero-timing">
+                    <i class="fas fa-circle"></i>
+                    Slots open today – WhatsApp us to block a convenient time.
+                </div>
+
+                <div class="hero-image">
+                    <!-- Generic premium salon image (working link) -->
+                    <img src="https://mir-s3-cdn-cf.behance.net/project_modules/1400_webp/a722c9129601079.616ecc85b18fc.jpg" alt="Premium salon interior">
+                    <div class="hero-image-tag">White & cream, modern salon vibe</div>
+                </div>
+            </aside>
+        </div>
+    </section>
+
+    <!-- About -->
+    <section class="about" id="about">
+        <div class="container">
+            <h2 class="section-title">About <span>N Salon</span></h2>
+            <p class="section-subtitle">A branded, boutique‑style unisex salon in Electronic City with a focus on detail, hygiene and style.</p>
+
+            <div class="about-grid">
+                <div class="about-content fade-up">
+                    <h2>Clean lines, sharp styles.</h2>
+                    <p>
+                        N Salon at Electronic City brings together a minimal white & cream interior with experienced stylists to give you a calm yet professional grooming experience.
+                    </p>
+                    <p>
+                        From straightforward haircuts to advanced treatments and styling for special occasions, we keep the focus on what suits your face, hair texture and lifestyle.
+                    </p>
+
+                    <div class="info-grid">
+                        <div class="info-box">
+                            <h3>Unisex & Family Friendly</h3>
+                            <p>Services designed for men, women and kids – one destination for the whole family.</p>
+                        </div>
+                        <div class="info-box">
+                            <h3>Precision Hair Work</h3>
+                            <p>Modern cuts, colour, keratin and smoothening treatments handled by trained stylists.</p>
+                        </div>
+                        <div class="info-box">
+                            <h3>Skin & Grooming</h3>
+                            <p>Facials, cleanup, waxing and beard services in a neat, hygienic cream‑white setup.</p>
+                        </div>
+                        <div class="info-box">
+                            <h3>Easy Appointment</h3>
+                            <p>Lock your preferred time quickly via WhatsApp. We confirm and plan your visit.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="about-image fade-up">
+                    <div class="about-image-main">
+                        <!-- White/cream salon interior image -->
+                        <img src="https://images.pexels.com/photos/3738341/pexels-photo-3738341.jpeg?auto=compress&cs=tinysrgb&w=1200" alt="N Salon interior style">
+                    </div>
+                    <div class="about-floating">
+                        <strong>Premium salon feel</strong>
+                        White, cream and wood tones for a relaxed, urban experience.
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services -->
+    <section class="services" id="services">
+        <div class="container">
+            <h2 class="section-title">Our <span>Services</span></h2>
+            <p class="section-subtitle">Core salon services that make N Salon a go‑to place in Electronic City for regular and premium grooming.</p>
+
+            <div class="services-grid fade-up">
+                <div class="service-card">
+                    <div class="service-icon"><i class="fas fa-user"></i></div>
+                    <div class="service-header">
+                        <h3>Men's Haircut & Beard</h3>
+                        <span class="service-price">From ₹299</span>
+                    </div>
+                    <p>Classic and modern haircuts, beard trims and razor shaves for a clean, office‑ready or casual look.</p>
+                    <div class="service-tags">Cut • Beard • Shave • Styling</div>
+                </div>
+
+                <div class="service-card">
+                    <div class="service-icon"><i class="fas fa-female"></i></div>
+                    <div class="service-header">
+                        <h3>Women's Cut & Styling</h3>
+                        <span class="service-price">From ₹499</span>
+                    </div>
+                    <p>Layer cuts, trims and blow‑dries styled to match your face shape and hair texture.</p>
+                    <div class="service-tags">Cut • Blow‑dry • Styling</div>
+                </div>
+
+                <div class="service-card">
+                    <div class="service-icon"><i class="fas fa-brush"></i></div>
+                    <div class="service-header">
+                        <h3>Hair Colour & Highlights</h3>
+                        <span class="service-price">Custom</span>
+                    </div>
+                    <p>Global colour, highlights, streaks and toning with professional products and guidance.</p>
+                    <div class="service-tags">Global • Balayage • Streaks</div>
+                </div>
+
+                <div class="service-card">
+                    <div class="service-icon"><i class="fas fa-water"></i></div>
+                    <div class="service-header">
+                        <h3>Keratin & Smoothening</h3>
+                        <span class="service-price">Package</span>
+                    </div>
+                    <p>Frizz‑control, smoothening and keratin services for smoother, more manageable hair.</p>
+                    <div class="service-tags">Keratin • Smoothening • Care</div>
+                </div>
+
+                <div class="service-card">
+                    <div class="service-icon"><i class="fas fa-face-smile"></i></div>
+                    <div class="service-header">
+                        <h3>Facials & Cleanups</h3>
+                        <span class="service-price">From ₹599</span>
+                    </div>
+                    <p>Skin‑type‑oriented facials and basic cleanups for a refreshed, even look.</p>
+                    <div class="service-tags">Facials • Cleanup • Detan</div>
+                </div>
+
+                <div class="service-card">
+                    <div class="service-icon"><i class="fas fa-child"></i></div>
+                    <div class="service-header">
+                        <h3>Kids' Haircuts</h3>
+                        <span class="service-price">From ₹249</span>
+                    </div>
+                    <p>Quick and patient haircuts for kids in a comfortable salon environment.</p>
+                    <div class="service-tags">Boys • Girls • School cuts</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Gallery -->
+    <section class="gallery" id="gallery">
+        <div class="container">
+            <h2 class="section-title">Salon <span>Gallery</span></h2>
+            <p class="section-subtitle">Snapshots of the N Salon environment and some of the work we love to do.</p>
+
+            <div class="gallery-grid fade-up">
+                <div class="gallery-item">
+                    <img src="https://images.pexels.com/photos/3992871/pexels-photo-3992871.jpeg?auto=compress&cs=tinysrgb&w=1200" alt="Stylist blow-drying hair">
+                    <div class="gallery-overlay">Precision styling in a bright salon chair setup</div>
+                </div>
+                <div class="gallery-item">
+                    <img src="https://images.pexels.com/photos/3738345/pexels-photo-3738345.jpeg?auto=compress&cs=tinysrgb&w=1200" alt="Salon mirrors and interiors">
+                    <div class="gallery-overlay">Minimal mirrors, cream walls and tidy layout</div>
+                </div>
+                <div class="gallery-item">
+                    <img src="https://images.pexels.com/photos/3993448/pexels-photo-3993448.jpeg?auto=compress&cs=tinysrgb&w=1200" alt="Hair colouring process">
+                    <div class="gallery-overlay">Colour & highlight sessions in progress</div>
+                </div>
+                <div class="gallery-item">
+                    <img src="https://images.pexels.com/photos/3738357/pexels-photo-3738357.jpeg?auto=compress&cs=tinysrgb&w=1200" alt="Hair wash station">
+                    <div class="gallery-overlay">Relaxing wash area to complete your service</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Reviews -->
+    <section class="reviews" id="reviews">
+        <div class="container reviews-inner">
+            <h2 class="section-title">Customer <span>Experience</span></h2>
+            <p class="section-subtitle">Guests appreciate the modern ambience, clean work and helpful suggestions from the team.</p>
+
+            <div class="rating-box fade-up">
+                <h3>Client Rating</h3>
+                <div class="stars">
+                    <i class="fas fa-star"></i><i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i><i class="fas fa-star"></i>
+                    <i class="fas fa-star-half-alt"></i>
+                </div>
+                <div class="rating-number">4.7/5</div>
+                <div class="rating-sub">Reflecting recent feedback and repeat clients at N Salon.</div>
+            </div>
+
+            <div class="review-cards fade-up">
+                <div class="review-card">
+                    <div class="review-stars">
+                        <i class="fas fa-star"></i><i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i><i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                    </div>
+                    <div class="review-name">Working Professional</div>
+                    <div class="review-text">“Clean white‑cream interiors, polite staff and they take time to understand what kind of haircut you want.”</div>
+                </div>
+
+                <div class="review-card">
+                    <div class="review-stars">
+                        <i class="fas fa-star"></i><i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i><i class="fas fa-star"></i>
+                        <i class="fas fa-star-half-alt"></i>
+                    </div>
+                    <div class="review-name">Colour Client</div>
+                    <div class="review-text">“Did my colouring and smoothening here. The stylist explained each step and the result looks natural.”</div>
+                </div>
+
+                <div class="review-card">
+                    <div class="review-stars">
+                        <i class="fas fa-star"></i><i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i><i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                    </div>
+                    <div class="review-name">Family Visit</div>
+                    <div class="review-text">“Good for men, women and kids. We go as a family and the place is always neat and organised.”</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact / Appointment -->
+    <section class="contact" id="contact">
+        <div class="container">
+            <h2 class="section-title">Contact & <span>Appointments</span></h2>
+            <p class="section-subtitle">Call or send a WhatsApp message with your preferred service and time – we will confirm and plan your visit.</p>
+
+            <div class="contact-grid">
+                <div class="contact-info fade-up">
+                    <div class="contact-item">
+                        <div class="icon"><i class="fas fa-location-dot"></i></div>
+                        <div>
+                            <h3>Location</h3>
+                            <p>
+                                N Salon - Electronic City<br>
+                                Electronic City, Bengaluru, Karnataka
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="contact-item">
+                        <div class="icon"><i class="fas fa-phone"></i></div>
+                        <div>
+                            <h3>Call / WhatsApp</h3>
+                            <p>
+                                <a href="tel:+919513169816">+919513169816</a><br>
+                                Save the number and send a WhatsApp message for quick booking.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="contact-item">
+                        <div class="icon"><i class="fas fa-clock"></i></div>
+                        <div>
+                            <h3>Timings</h3>
+                            <p>All Days: 10:00 AM – 9:00 PM<br>Last booking usually around 8:30 PM.</p>
+                        </div>
+                    </div>
+
+                    <div class="map-wrapper">
+                        <!-- Replace with actual N Salon embed from Google Maps -->
+                        <iframe
+                            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3929.02!2d77.6501!3d12.8409!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2sN%20Salon%20Electronic%20City!5e0!3m2!1sen!2sin!4v1700000000000"
+                            allowfullscreen=""
+                            loading="lazy"
+                            referrerpolicy="no-referrer-when-downgrade">
+                        </iframe>
+                    </div>
+                </div>
+
+                <div class="appointment-form fade-up" id="appointment">
+                    <h3>WhatsApp Appointment Request</h3>
+                    <form onsubmit="sendWhatsApp(event)">
+                        <div class="form-group">
+                            <label for="name">Your Name</label>
+                            <input type="text" id="name" placeholder="Enter your full name" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="phone">Mobile Number</label>
+                            <input type="tel" id="phone" placeholder="10‑digit mobile number" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="service">Service Required</label>
+                            <select id="service" required>
+                                <option value="">Select a service</option>
+                                <option>Men's Haircut & Beard</option>
+                                <option>Women's Haircut & Styling</option>
+                                <option>Hair Colour / Highlights</option>
+                                <option>Keratin / Smoothening</option>
+                                <option>Facial / Cleanup</option>
+                                <option>Kids' Haircut</option>
+                                <option>Other / Custom</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="date">Preferred Date</label>
+                            <input type="date" id="date" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="time">Preferred Time</label>
+                            <input type="time" id="time" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="message">Extra Details (optional)</label>
+                            <textarea id="message" rows="3" placeholder="Eg. hair length, colour idea, any timing constraints"></textarea>
+                        </div>
+                        <button type="submit" class="whatsapp-btn">
+                            <i class="fab fa-whatsapp"></i> Send Request on WhatsApp
+                        </button>
+                        <p class="note">You will be redirected to WhatsApp with a pre‑filled message. Just press send to share it with the salon.</p>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        N Salon - Electronic City, Bengaluru • © <span id="year"></span> All rights reserved. Designed to highlight a branded, white & cream salon experience.
+    </footer>
+
+    <script>
+        // Mobile menu toggle
+        const menuToggle = document.getElementById('menuToggle');
+        const navLinks = document.getElementById('navLinks');
+
+        menuToggle.addEventListener('click', () => {
+            navLinks.classList.toggle('open');
+            menuToggle.classList.toggle('open');
+        });
+
+        // Close menu on link click
+        navLinks.querySelectorAll('a').forEach(link => {
+            link.addEventListener('click', () => {
+                navLinks.classList.remove('open');
+                menuToggle.classList.remove('open');
+            });
+        });
+
+        // Scroll to appointment form
+        function scrollToAppointment() {
+            const el = document.getElementById('appointment');
+            if (el) {
+                el.scrollIntoView({ behavior: 'smooth' });
+            }
+        }
+
+        // WhatsApp appointment sender
+        function sendWhatsApp(event) {
+            event.preventDefault();
+
+            const name = document.getElementById('name').value.trim();
+            const phone = document.getElementById('phone').value.trim();
+            const service = document.getElementById('service').value;
+            const date = document.getElementById('date').value;
+            const time = document.getElementById('time').value;
+            const message = document.getElementById('message').value.trim();
+
+            if (!name || !phone || !service || !date || !time) {
+                alert('Please fill all required fields before sending.');
+                return;
+            }
+
+            // Replace with real N Salon WhatsApp number in full international format without +
+            const salonNumber = '919513169816';
+
+            let text =
+                'Hi N Salon (Electronic City),%0A%0AI would like to book an appointment.%0A%0A' +
+                'Name: ' + encodeURIComponent(name) + '%0A' +
+                'Mobile: ' + encodeURIComponent(phone) + '%0A' +
+                'Service: ' + encodeURIComponent(service) + '%0A' +
+                'Preferred Date: ' + encodeURIComponent(date) + '%0A' +
+                'Preferred Time: ' + encodeURIComponent(time);
+
+            if (message) {
+                text += '%0AExtra Details: ' + encodeURIComponent(message);
+            }
+
+            text += '%0A%0APlease confirm if this slot is available.';
+
+            const waUrl = 'https://wa.me/' + salonNumber + '?text=' + text;
+            window.open(waUrl, '_blank');
+        }
+
+        // Fade-up on scroll
+        const observer = new IntersectionObserver(
+            entries => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('visible');
+                        observer.unobserve(entry.target);
+                    }
+                });
+            },
+            { threshold: 0.16 }
+        );
+
+        document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+
+        // Year in footer
+        document.getElementById('year').textContent = new Date().getFullYear();
+    </script>
+</body>
+</html>
